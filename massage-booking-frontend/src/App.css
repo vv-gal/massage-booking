@@ -1,0 +1,47 @@
+/* src/App.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.auth-links {
+  margin-top: 20px;
+}
+
+.auth-links a {
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+.login-container, .register-container {
+  margin-top: 50px;
+}
+
+input {
+  margin: 10px;
+  padding: 8px;
+  width: 250px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}

@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "^6.4.11",
+    "axios": "^1.8.3",
+    "bcryptjs": "^3.0.2",
+    "bootstrap": "^5.3.3",
+    "dayjs": "^1.11.13",
+    "leaflet": "^1.9.4",
+    "react-bootstrap": "^2.10.9",
+    "react-toastify": "^11.0.5",
+    "react-yandex-maps": "^4.6.0"
+  }
+}

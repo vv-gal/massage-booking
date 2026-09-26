@@ -1,0 +1,50 @@
+# ===== Node.js =====
+node_modules/
+dist/
+build/
+.vite/
+.vite-temp/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# ===== Данные и загрузки =====
+instance/
+*.sqlite
+*.sqlite3
+*.db
+static/uploads/
+!static/uploads/.gitkeep
+
+# ===== Секреты =====
+.env
+.env.local
+.env.*.local
+config.local.py
+
+# ===== Редакторы =====
+.vscode/
+.idea/
+*.sublime-*
+.DS_Store
+Thumbs.db
+
+# ===== Логи =====
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+
+# ===== Архивы =====
+*.zip
+*.rar
+*.7z
