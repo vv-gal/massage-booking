@@ -31,7 +31,7 @@ function TherapistDashboard() {
   return (
     <div 
       className="p-4 min-h-screen bg-cover bg-center" 
-      style={{ backgroundImage: "url('/images/backgraund.jpg')" }}
+      style={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/backgraund.jpg')` }}
     >
       <div className="flex justify-between items-center mb-4">
         <h1 className="text-2xl font-bold text-white drop-shadow-lg">Личный кабинет массажиста</h1>

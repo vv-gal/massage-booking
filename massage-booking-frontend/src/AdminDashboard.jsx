@@ -20,7 +20,7 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="bg-cover bg-center min-h-screen" style={{ backgroundImage: "url('/images/admin_background.png')" }}>
+    <div className="bg-cover bg-center min-h-screen" style={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/admin_background.png')` }}>
       <div className="max-w-6xl mx-auto p-6">
         {/* Шапка с заголовком и кнопкой выхода */}
         <div className="flex justify-between items-center mb-8">

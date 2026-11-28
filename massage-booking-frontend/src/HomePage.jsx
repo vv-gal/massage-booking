@@ -6,7 +6,7 @@ const HomePage = () => {
     <div
       className="min-h-screen bg-cover bg-center flex items-center justify-center px-4 relative"
       style={{
-        backgroundImage: "url('/images/backgraund.jpg')",
+        backgroundImage: `url('${import.meta.env.BASE_URL}images/backgraund.jpg')`,
       }}
     >
       {/* Добавляем навигацию в правом верхнем углу */}

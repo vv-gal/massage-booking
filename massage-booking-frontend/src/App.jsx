@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
 import HomePage from './HomePage';
 import LoginPage from './LoginPage';
@@ -26,6 +26,8 @@ import ViewBookings from './ViewBookings';
 import ViewReviews from './ViewReviews';
 import ViewServices from './ViewServices';
 import PrivateRoute from './PrivateRoute';
+
+const Router = import.meta.env.BASE_URL === '/' ? BrowserRouter : HashRouter;
 
 const App = () => {
   return (
