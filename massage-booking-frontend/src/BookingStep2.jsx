@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, Avatar, Rate, Spin, Alert, Button, Modal } from "antd";
@@ -28,7 +29,7 @@ const BookingStep2 = () => {
       setError(null);
 
       const response = await fetch(
-        `http://127.0.0.1:5000/clients/therapists/by-service?service_id=${serviceId}`,
+        `${API_BASE_URL}/clients/therapists/by-service?service_id=${serviceId}`,
         {
           headers: {
             "Authorization": `Bearer ${localStorage.getItem("token")}`,

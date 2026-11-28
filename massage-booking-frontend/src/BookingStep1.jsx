@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, Spin, Alert, Rate, Input, Modal } from "antd";
@@ -39,7 +40,7 @@ const BookingStep1 = () => {
         headers["Authorization"] = `Bearer ${token}`;
       }
 
-      const response = await fetch("http://127.0.0.1:5000/clients/services/search", {
+      const response = await fetch(`${API_BASE_URL}/clients/services/search`, {
         headers: headers
       });
 

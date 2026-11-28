@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -14,16 +15,16 @@ const ViewBookings = () => {
         const token = localStorage.getItem('token');
         
         const [bookingsRes, clientRes, servicesRes, therapistsRes] = await Promise.all([
-          axios.get('http://127.0.0.1:5000/admin/bookings', {
+          axios.get(`${API_BASE_URL}/admin/bookings`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get('http://127.0.0.1:5000/admin/users', {
+          axios.get(`${API_BASE_URL}/admin/users`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get('http://127.0.0.1:5000/admin/services', {
+          axios.get(`${API_BASE_URL}/admin/services`, {
             headers: { Authorization: `Bearer ${token}` },
           }),
-          axios.get('http://127.0.0.1:5000/admin/therapists', {
+          axios.get(`${API_BASE_URL}/admin/therapists`, {
             headers: { Authorization: `Bearer ${token}` },
           })
         ]);
@@ -62,7 +63,7 @@ const ViewBookings = () => {
 
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://127.0.0.1:5000/admin/bookings/${bookingId}`, {
+      await axios.delete(`${API_BASE_URL}/admin/bookings/${bookingId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setBookings(bookings.filter(booking => booking.id !== bookingId));

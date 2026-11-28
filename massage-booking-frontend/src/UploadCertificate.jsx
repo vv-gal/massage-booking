@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
@@ -12,13 +13,13 @@ function UploadCertificate() {
   const fetchCertificates = async () => {
     const token = localStorage.getItem('token');
     try {
-      const response = await axios.get('http://localhost:5000/therapists/certificates', {
+      const response = await axios.get(`${API_BASE_URL}/therapists/certificates`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       // ПРИМЕНЯЕМ full_url для сертификатов
       const updatedCertificates = response.data.map(cert => ({
         ...cert,
-        full_url: `http://localhost:5000/${cert.file_path.replace(/\\/g, '/')}` // заменяем \ на /
+        full_url: `${API_BASE_URL}/${cert.file_path.replace(/\\/g, '/')}` // заменяем \ на /
       }));
       setCertificates(updatedCertificates);
       console.log('Fetched certificates:', updatedCertificates);
@@ -51,7 +52,7 @@ function UploadCertificate() {
     setLoading(true);
 
     try {
-      await axios.post('http://localhost:5000/therapists/certificates', formData, {
+      await axios.post(`${API_BASE_URL}/therapists/certificates`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
           Authorization: `Bearer ${token}`
@@ -72,7 +73,7 @@ function UploadCertificate() {
   const handleDeleteCertificate = async (certificateId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.delete(`http://localhost:5000/therapists/certificates/${certificateId}/delete`, {
+      await axios.delete(`${API_BASE_URL}/therapists/certificates/${certificateId}/delete`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       alert('Сертификат удалён!');

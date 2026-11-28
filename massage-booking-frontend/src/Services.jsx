@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
@@ -27,7 +28,7 @@ function Services() {
       return;
     }
     try {
-      const response = await axios.get('http://localhost:5000/therapists/services', {
+      const response = await axios.get(`${API_BASE_URL}/therapists/services`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setServices(response.data);
@@ -63,7 +64,7 @@ function Services() {
     try {
       setLoading(true);
       await axios.post(
-        "http://localhost:5000/therapists/services",
+        `${API_BASE_URL}/therapists/services`,
         {
           name: newService.name,
           description: newService.description,
@@ -112,7 +113,7 @@ function Services() {
     try {
       setLoading(true);
       await axios.put(
-        `http://localhost:5000/therapists/services/${editingService.id}`,
+        `${API_BASE_URL}/therapists/services/${editingService.id}`,
         {
           name: newService.name,
           description: newService.description,
@@ -158,7 +159,7 @@ function Services() {
     }
     try {
       setLoading(true);
-      await axios.delete(`http://localhost:5000/therapists/services/${showConfirm.id}/delete`, {
+      await axios.delete(`${API_BASE_URL}/therapists/services/${showConfirm.id}/delete`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       await fetchServices();

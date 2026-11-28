@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -27,7 +28,7 @@ const MyBookings = () => {
         return;
       }
 
-      const response = await fetch("http://127.0.0.1:5000/clients/bookings", {
+      const response = await fetch(`${API_BASE_URL}/clients/bookings`, {
         method: "GET",
         headers: {
           Authorization: `Bearer ${token}`,

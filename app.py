@@ -3,7 +3,9 @@ from flask_cors import CORS
 import os
 import logging
 from logging.handlers import RotatingFileHandler
+from werkzeug.middleware.proxy_fix import ProxyFix
 from werkzeug.utils import secure_filename
+from flask_jwt_extended import jwt_required, get_jwt_identity
 import sqlite3
 from extensions import db, bcrypt, jwt
 from file_utils import allowed_file  # Импорт из нового модуля
@@ -11,6 +13,8 @@ from file_utils import allowed_file  # Импорт из нового модул
 def create_app():
     app = Flask(__name__, static_folder='static')
     app.config.from_object("config.Config")
+    if app.config["IS_HOSTED"]:
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
 
     # Базовые настройки
     app.config['JSON_AS_ASCII'] = False
@@ -21,7 +25,6 @@ def create_app():
     }
 
     # Настройка папок
-    app.config['UPLOAD_FOLDER'] = os.path.join(app.static_folder, 'uploads')
     certificate_folder = os.path.join(app.config['UPLOAD_FOLDER'], 'certificates')
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
     os.makedirs(certificate_folder, exist_ok=True)
@@ -46,7 +49,7 @@ def create_app():
     jwt.init_app(app)
 
     # Настройка CORS
-    CORS(app, resources={r"/*": {"origins": "http://localhost:5173"}}, supports_credentials=True)
+    CORS(app, resources={r"/*": {"origins": app.config["CORS_ORIGINS"]}}, supports_credentials=True)
 
     # Обработчики ошибок
     @app.errorhandler(sqlite3.Error)
@@ -61,16 +64,22 @@ def create_app():
         return "Welcome to the Massage Service API (SQLite mode)"
 
     @app.route('/uploads/certificates/<filename>')
+    @app.route('/static/uploads/certificates/<filename>')
     def download_certificate(filename):
         return send_from_directory(certificate_folder, filename)
 
     @app.route('/certificates/<path:filename>')
     def serve_certificate(filename):
-        cert_dir = os.path.join(app.static_folder, 'uploads', 'certificates')
-        return send_from_directory(cert_dir, filename)
+        return send_from_directory(certificate_folder, filename)
 
     @app.route('/upload_oil_image', methods=['POST'])
+    @jwt_required()
     def upload_oil_image():
+        from models import User
+
+        user = db.session.get(User, get_jwt_identity())
+        if user is None or user.role != 'admin':
+            return jsonify({'error': 'Access denied'}), 403
         if 'image' not in request.files:
             return jsonify({'error': 'Файл не найден'}), 400
 
@@ -116,8 +125,8 @@ def register_blueprints(app):
 app = create_app()
 
 with app.app_context():
-    db.create_all()
     register_blueprints(app)
+    db.create_all()
     app.logger.info("Application initialized successfully")
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
@@ -13,13 +14,13 @@ function Bookings() {
       try {
         // Получаем только необходимые данные
         const [bookingsRes, reviewsRes, servicesRes] = await Promise.all([
-          axios.get('http://localhost:5000/therapists/bookings', {
+          axios.get(`${API_BASE_URL}/therapists/bookings`, {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          axios.get('http://localhost:5000/therapists/reviews', {
+          axios.get(`${API_BASE_URL}/therapists/reviews`, {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          axios.get('http://localhost:5000/therapists/services', {
+          axios.get(`${API_BASE_URL}/therapists/services`, {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);
@@ -45,7 +46,7 @@ function Bookings() {
   const handleConfirm = async (bookingId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.put(`http://localhost:5000/therapists/bookings/${bookingId}/confirm`, {}, {
+      await axios.put(`${API_BASE_URL}/therapists/bookings/${bookingId}/confirm`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setBookings(bookings.map(booking => 
@@ -59,7 +60,7 @@ function Bookings() {
   const handleCancel = async (bookingId) => {
     const token = localStorage.getItem('token');
     try {
-      await axios.put(`http://localhost:5000/therapists/bookings/${bookingId}/cancel`, {}, {
+      await axios.put(`${API_BASE_URL}/therapists/bookings/${bookingId}/cancel`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setBookings(bookings.map(booking => 

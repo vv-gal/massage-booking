@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useState, useEffect } from 'react';
 import { Card, Tabs, Spin, Alert, Empty } from 'antd';
 import { StarFilled, StarOutlined, UserOutlined } from '@ant-design/icons';
@@ -18,10 +19,10 @@ const ReviewsTab = () => {
         const token = localStorage.getItem('token');
         
         const [clientRes, allRes] = await Promise.all([
-          fetch('http://127.0.0.1:5000/clients/reviews', {
+          fetch(`${API_BASE_URL}/clients/reviews`, {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          fetch('http://127.0.0.1:5000/clients/all-reviews', {
+          fetch(`${API_BASE_URL}/clients/all-reviews`, {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);

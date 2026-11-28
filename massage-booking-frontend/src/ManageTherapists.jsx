@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Modal, Image, Tag, message, Button } from 'antd';
@@ -29,7 +30,7 @@ const ManageTherapists = () => {
   const viewCertificates = async (therapistId, therapistName) => {
   try {
     const token = localStorage.getItem('token');
-    const response = await axios.get(`http://127.0.0.1:5000/admin/therapists/${therapistId}/certificates`, {
+    const response = await axios.get(`${API_BASE_URL}/admin/therapists/${therapistId}/certificates`, {
       headers: { Authorization: `Bearer ${token}` },
     });
 
@@ -55,8 +56,8 @@ const ManageTherapists = () => {
                   onClick={() => {
                     // Добавляем слэш, если его нет в начале file_url
                     const fileUrl = cert.file_url.startsWith('/') 
-                      ? `http://127.0.0.1:5000${cert.file_url}`
-                      : `http://127.0.0.1:5000/${cert.file_url}`;
+                      ? `${API_BASE_URL}${cert.file_url}`
+                      : `${API_BASE_URL}/${cert.file_url}`;
                     window.open(fileUrl, '_blank');
                   }}
                 >
@@ -89,10 +90,10 @@ const ManageTherapists = () => {
     if (isImage) {
       setCertificatePreview(prev => ({
         ...prev,
-        url: `http://127.0.0.1:5000${cert.file_url}`
+        url: `${API_BASE_URL}${cert.file_url}`
       }));
     } else {
-      window.open(`http://127.0.0.1:5000${cert.file_url}`, '_blank');
+      window.open(`${API_BASE_URL}${cert.file_url}`, '_blank');
     }
   };
 
@@ -152,7 +153,7 @@ const ManageTherapists = () => {
 
     try {
       const token = localStorage.getItem('token');
-      await axios.delete(`http://127.0.0.1:5000/admin/therapists/${therapistId}`, {
+      await axios.delete(`${API_BASE_URL}/admin/therapists/${therapistId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -174,7 +175,7 @@ const ManageTherapists = () => {
     try {
       const token = localStorage.getItem('token');
       const response = await axios.post(
-        'http://127.0.0.1:5000/admin/therapists/register',
+        `${API_BASE_URL}/admin/therapists/register`,
         {
           name: newTherapist.name,
           email: newTherapist.email,
@@ -189,7 +190,7 @@ const ManageTherapists = () => {
         }
       );
 
-      const updatedResponse = await axios.get('http://127.0.0.1:5000/admin/therapists', {
+      const updatedResponse = await axios.get(`${API_BASE_URL}/admin/therapists`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setTherapists(updatedResponse.data);
@@ -214,7 +215,7 @@ const ManageTherapists = () => {
     const fetchTherapists = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await axios.get('http://127.0.0.1:5000/admin/therapists', {
+        const response = await axios.get(`${API_BASE_URL}/admin/therapists`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         setTherapists(response.data);

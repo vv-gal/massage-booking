@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, Card, Spin, Alert, DatePicker, Tag, Divider, Modal } from 'antd';
@@ -57,7 +58,7 @@ const BookingStep5 = () => {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/clients/therapists/${selectedTherapist.id}/availability?` +
+        `${API_BASE_URL}/clients/therapists/${selectedTherapist.id}/availability?` +
         `duration=${selectedDuration}&date_from=${selectedDate.format('YYYY-MM-DD')}&date_to=${selectedDate.add(7, 'day').format('YYYY-MM-DD')}`,
         {
           headers: {

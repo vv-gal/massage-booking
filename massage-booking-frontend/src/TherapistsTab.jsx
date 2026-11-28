@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useState, useEffect } from 'react';
 import { Card, Avatar, Rate, Tag, Spin, Alert, Tabs, Modal, Input, Button, message, Image } from 'antd';
 import { UserOutlined, StarFilled, FileTextOutlined, FilePdfOutlined, FileImageOutlined } from '@ant-design/icons';
@@ -31,7 +32,7 @@ const TherapistsTab = () => {
   const fetchTherapists = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://127.0.0.1:5000/clients/therapists', {
+      const response = await fetch(`${API_BASE_URL}/clients/therapists`, {
         method: 'GET',
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
@@ -56,7 +57,7 @@ const TherapistsTab = () => {
     try {
       setReviewsLoading(true);
       const response = await fetch(
-        `http://127.0.0.1:5000/clients/therapists/${therapistId}/reviews`,
+        `${API_BASE_URL}/clients/therapists/${therapistId}/reviews`,
         {
           method: 'GET',
           headers: {
@@ -84,7 +85,7 @@ const TherapistsTab = () => {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/clients/therapists/${selectedTherapist.id}/reviews`,
+        `${API_BASE_URL}/clients/therapists/${selectedTherapist.id}/reviews`,
         {
           method: 'POST',
           headers: {
@@ -138,7 +139,7 @@ const TherapistsTab = () => {
       return;
     }
 
-    const certUrl = `http://127.0.0.1:5000/certificates/${encodeURIComponent(filename)}`;
+    const certUrl = `${API_BASE_URL}/certificates/${encodeURIComponent(filename)}`;
     const fileExtension = filename.split('.').pop().toLowerCase();
     const isImage = ['jpg', 'jpeg', 'png', 'gif'].includes(fileExtension);
 

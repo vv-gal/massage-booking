@@ -1,6 +1,6 @@
 import os
 import logging
-from flask import Blueprint, request, jsonify, send_from_directory
+from flask import Blueprint, request, jsonify, current_app
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from werkzeug.utils import secure_filename
 from datetime import datetime
@@ -16,10 +16,7 @@ logger = logging.getLogger(__name__)
 therapists_bp = Blueprint("therapists", __name__, url_prefix="/therapists")
 
 # Конфигурация загрузки файлов
-UPLOAD_FOLDER = os.path.join('static', 'uploads', 'certificates')
 ALLOWED_EXTENSIONS = {"pdf", "jpg", "jpeg", "png"}
-
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
@@ -46,8 +43,8 @@ def upload_certificate():
 
     if file and allowed_file(file.filename):
         filename = secure_filename(file.filename)
-        file_path = os.path.join(UPLOAD_FOLDER, filename)
-        file.save(file_path)
+        file_path = f"static/uploads/certificates/{filename}"
+        file.save(os.path.join(current_app.config["UPLOAD_FOLDER"], "certificates", filename))
 
         try:
             new_certificate = Certificate(
@@ -330,8 +327,12 @@ def delete_certificate(certificate_id):
         if not certificate:
             return jsonify({"error": "Certificate not found"}), 404
 
-        if certificate.file_path and os.path.exists(certificate.file_path):
-            os.remove(certificate.file_path)
+        if certificate.file_path:
+            filename = certificate.file_path.replace("\\", "/").rsplit("/", 1)[-1]
+            if filename not in {"", ".", ".."}:
+                path = os.path.join(current_app.config["UPLOAD_FOLDER"], "certificates", filename)
+                if os.path.isfile(path):
+                    os.remove(path)
 
         db.session.delete(certificate)
         db.session.commit()

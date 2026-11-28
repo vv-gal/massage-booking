@@ -1,3 +1,4 @@
+import { API_BASE_URL } from './utils/apiBase';
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Card, Button, Spin, Alert, Divider, Tag, Modal } from "antd";
@@ -144,7 +145,7 @@ const BookingSummary = () => {
 
           const dateTime = `${bookingData.selectedSlot.date} ${bookingData.selectedSlot.time}:00`;
 
-          const response = await fetch("http://127.0.0.1:5000/clients/bookings", {
+          const response = await fetch(`${API_BASE_URL}/clients/bookings`, {
             method: "POST",
             headers: {
               "Authorization": `Bearer ${bookingData.token}`,
